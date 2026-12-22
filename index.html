@@ -13,1224 +13,672 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Tutorium | CUET & CLAT Coaching in Kerala</title>
-  <meta name="description" content="Tutorium trains CUET + CLAT with daily practice, mock analysis, mentoring and accountability — so students improve speed, accuracy and confidence." />
-
-  <!-- Favicon (uses your new logo) -->
+  <meta name="description" content="CUET and CLAT coaching in Trivandrum with weekly tests, mentor reviews and offline batches. Pre-booking is open for the CUET 2027 Offline Batch." />
+  <meta name="theme-color" content="#551c23" />
   <link rel="icon" href="assets/tutorium-logo.png.jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" />
 
   <style>
-  :root{
-  /* Light theme like tutorium.in */
-    --max: 1200px;
-  --bg: #ffffff;
-  --card: rgba(255,255,255,0.92);
-  --card2: rgba(255,255,255,0.98);
+    /* Tutorium colours, taken from the brand Pantone sheets */
+    :root{
+      --maroon:#551c23;       /* 4102 C */
+      --maroon-deep:#402023;  /* 4975 C */
+      --brown:#502b1b;        /* 4625 C */
+      --gold:#f2af22;         /* 4008 C */
+      --ink:#2d2926;          /* Black C */
+      --ink-soft:#544a46;
+      --sand:#fbf1dc;
+      --line:#dccfbd;
+      --gutter:max(20px,5vw);
+    }
 
-  --text: #111827;
-  --muted: #374151;
-  --muted2: #6b7280;
-
-  --line: rgba(17,24,39,0.12);
-
-  /* Accent similar to your current site */
-  --gold: #f59e0b;     /* orange */
-  --gold2: #fb923c;    /* orange lighter */
-  --maroon: #4b0b12;
-
-  --shadow: 0 16px 45px rgba(0,0,0,0.10);
-  --radius: 18px;
-  --radius2: 14px;
-}
-.nav{
-  display:flex;
-  align-items:center;
-  gap:18px;            /* space between tabs */
-}
-
-.nav a{
-  padding:10px 12px;   /* clickable area */
-  border-radius:999px;
-}
-.img-small{
-  max-width: 340px;   /* make it smaller/larger */
-  width: 100%;
-  height: auto;
-  display: block;
-  margin: 0 auto;
-  border-radius: 14px;
-}
-.img-card {
-  min-height: 220px;
-}
-
-.img-card img {
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-}
     *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
+    html{scroll-behavior:smooth; scroll-padding-top:84px}
     body{
       margin:0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-      color: var(--text);
-     background: var(--bg);
-      overflow-x:hidden;
+      font:400 17px/1.6 Archivo, "Segoe UI", Arial, sans-serif;
+      color:var(--ink);
+      background:#fff;
+      overflow-x:clip;
     }
+    img{display:block; max-width:100%; height:auto}
+    a{color:inherit}
+    h1,h2,h3,p,ul,dl,dd,figure,blockquote{margin:0}
+    ul{padding:0; list-style:none}
+    :focus-visible{outline:3px solid var(--gold); outline-offset:3px}
 
-    a{color:inherit; text-decoration:none}
-    .container{
-  max-width: var(--max, 1200px);
-  margin: 0 auto;
-  padding: 0 18px;
-}
-    .pill{
-      display:inline-flex;
-      gap:10px;
-      align-items:center;
-      padding:10px 12px;
-      border:1px solid var(--line);
-      background: rgba(255,255,255,0.04);
-      border-radius: 999px;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1;
+    .wrap{max-width:1200px; margin:0 auto}
+    .band{padding:clamp(52px,7vw,96px) var(--gutter)}
+    .sand{background:var(--sand)}
+    .maroon{background:var(--maroon); color:#fff}
+
+    h1,h2{
+      font-stretch:116%;
+      font-weight:750;
+      line-height:1.08;
+      letter-spacing:-.015em;
+      color:var(--maroon);
+      text-wrap:balance;
     }
-    .pill b{color:var(--gold2); font-weight:700}
-
-    /* Header */
-   .header{
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: rgba(255,255,255,0.92);   /* lighter */
-  border-bottom: 1px solid var(--line);
-}
-
-.header-inner{
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-}
-
-/* Nav links */
-.nav a{
-  color: #111827;          /* dark readable */
-  font-weight: 600;
-  opacity: 0.9;
-}
-
-.nav a:hover{
-  opacity: 1;
-  background: rgba(17,24,39,0.06);
-}
-
-/* If you have pills/active state etc */
-.nav a.active{
-  background: rgba(17,24,39,0.08);
-  border: 1px solid rgba(17,24,39,0.10);
-}
+    h1{font-size:clamp(34px,4.6vw,58px)}
+    h2{font-size:clamp(28px,3.4vw,42px)}
+    h3{font-size:20px; line-height:1.3; font-weight:700; color:var(--maroon)}
+    .maroon h2,.maroon h3{color:#fff}
+    .lede{margin-top:16px; max-width:60ch; color:var(--ink-soft); font-size:18px}
+    .maroon .lede{color:#f3e4d8}
 
     .btn{
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      gap:10px;
-      padding:12px 14px;
-      border-radius:999px;
-      border:1px solid transparent;
-      font-weight:800;
-      cursor:pointer;
-      transition: transform .06s ease, filter .2s ease, background .2s ease;
-      user-select:none;
-      white-space:nowrap;
+      display:inline-flex; align-items:center; justify-content:center;
+      min-height:50px; padding:0 22px;
+      border:2px solid transparent; border-radius:6px;
+      font:700 16px/1 Archivo, "Segoe UI", Arial, sans-serif;
+      text-decoration:none; white-space:nowrap; cursor:pointer;
     }
-    .btn:active{transform: translateY(1px)}
-    .btn-primary{
-      background: linear-gradient(135deg, var(--gold) 0%, var(--gold2) 100%);
-      color:#240607;
-      box-shadow: 0 18px 40px rgba(245,200,76,0.15);
-    }
-    .btn-ghost{
-      background: rgba(255,255,255,0.04);
-      border-color: var(--line);
-      color: var(--text);
-    }
-    .btn-ghost:hover{background: rgba(255,255,255,0.06)}
-    .btn-sm{padding:10px 12px; font-size:13px}
-    .btn-lg{padding:14px 16px; font-size:15px}
+    .btn-gold{background:var(--gold); color:var(--maroon-deep)}
+    .btn-gold:hover{background:#ffc03d}
+    .btn-maroon{background:var(--maroon); color:#fff}
+    .btn-maroon:hover{background:#6d252e}
+    .btn-line{border-color:currentColor; color:var(--maroon)}
+    .btn-line:hover{background:rgba(85,28,35,.07)}
+    .maroon .btn-line{color:#fff}
+    .maroon .btn-line:hover{background:rgba(255,255,255,.1)}
+    .actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:28px}
 
-    /* Hero */
-    .hero{
-      padding:42px 0 14px;
+    /* Navigation bar */
+    .header{
+      position:sticky; top:0; z-index:50;
+      background:#fff; border-bottom:1px solid var(--line);
+      padding:0 var(--gutter);
     }
-    .hero-grid{
-      display:grid;
-      grid-template-columns: 1.12fr 0.88fr;
-      gap:18px;
-      align-items:stretch;
+    .header-inner{
+      max-width:1200px; margin:0 auto; min-height:72px;
+      display:flex; align-items:center; justify-content:space-between; gap:20px;
     }
+    .brand img{width:166px}
+    .nav{display:flex; gap:clamp(14px,2vw,28px)}
+    .nav a{
+      padding:12px 0; font-weight:600; font-size:16px; text-decoration:none;
+      white-space:nowrap; border-bottom:3px solid transparent;
+    }
+    .nav a:hover{border-color:var(--gold); color:var(--maroon)}
+    .header-cta{display:flex; gap:10px}
+    .header-cta .btn{min-height:44px; padding:0 16px; font-size:15px}
+    .menu-btn{display:none}
 
-    .hero-left{
-      padding:22px;
-      border-radius: var(--radius2);
-      border:1px solid var(--line);
-      background:
-        radial-gradient(800px 400px at 25% 10%, rgba(245,200,76,0.14), transparent 60%),
-        linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.03));
-      box-shadow: var(--shadow);
-      position:relative;
-      overflow:hidden;
-    }
-    .hero-left:after{
-      content:"";
-      position:absolute;
-      inset:-2px;
-      background: radial-gradient(700px 350px at 80% 40%, rgba(120,10,24,0.35), transparent 60%);
-      pointer-events:none;
-    }
-    .hero-left > *{position:relative}
-    h1{
-      margin:14px 0 10px;
-      font-size: clamp(28px, 4.2vw, 44px);
-      line-height: 1.05;
-      letter-spacing: -0.5px;
-    }
-    h1 .gold{color:var(--gold2)}
-    .sub{
-      margin:0 0 16px;
-      color: var(--muted);
-      font-size: 15.5px;
-      line-height: 1.5;
-      max-width: 52ch;
-    }
-    .trust-row{
-      display:flex;
-      flex-wrap:wrap;
-      gap:10px;
-      margin-top: 14px;
-    }
-    .trust{
-      display:flex;
-      align-items:center;
-      gap:10px;
-      padding:10px 12px;
-      border:1px solid var(--line);
-      background: rgba(255,255,255,0.03);
-      border-radius: 14px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-    .trust b{color:var(--text)}
-    .hero-cta{
-      display:flex;
-      gap:10px;
-      flex-wrap:wrap;
-      margin-top: 16px;
+    /* Toppers banner */
+    .top-banner{background:linear-gradient(90deg,#c8401a 0%,#8a0d12 50%,#7a0a0e 100%)}
+    .top-banner img{width:100%; max-width:1351px; max-height:540px; margin:0 auto; object-fit:cover}
+    @media (min-width:1352px){
+      .top-banner img{mask-image:linear-gradient(90deg,transparent,#000 70px,#000 calc(100% - 70px),transparent)}
     }
 
-    /* Form card */
-    .card{
-      border:1px solid var(--line);
-      background: rgba(255,255,255,0.045);
-      border-radius: var(--radius2);
-      box-shadow: var(--shadow);
-      overflow:hidden;
+    /* Intro and enquiry form */
+    .intro{display:grid; grid-template-columns:1.15fr .85fr; gap:clamp(32px,5vw,72px); align-items:center}
+    /* Institute building as a faint background; its signs sit clear of the heading */
+    .intro-copy{position:relative; isolation:isolate}
+    .intro-copy::before{
+      content:""; position:absolute; z-index:-1; right:clamp(-48px,-3.6vw,-18px); top:-44px; width:clamp(190px,27vw,345px); aspect-ratio:1064/1160;
+      background:url(assets/tutorium-building-faint.webp) center/contain no-repeat; opacity:.22;
+      mask-image:linear-gradient(90deg,transparent 4%,#000 42%);
     }
-    .form-card{
-      padding:18px;
-      display:flex;
-      flex-direction:column;
-      gap:12px;
+    .facts{margin-top:36px; border-top:1px solid var(--line)}
+    .facts li{text-wrap:pretty; padding:13px 0; border-bottom:1px solid var(--line)}
+    .facts b{color:var(--maroon)}
+    .enquiry{background:var(--maroon); color:#fff; border-radius:8px; padding:clamp(22px,3vw,34px)}
+    .enquiry h2{color:#fff; font-size:26px}
+    .enquiry > p{margin-top:6px; color:#f3e4d8; font-size:16px}
+    .fields{display:grid; align-items:end; grid-template-columns:1fr 1fr; gap:16px 14px; margin-top:22px}
+    .full{grid-column:1/-1}
+    label{display:block; margin-bottom:6px; font-size:15px; font-weight:600}
+    input,select{
+      width:100%; height:48px; padding:0 12px;
+      border:1px solid #fff; border-radius:5px;
+      background:#fff; color:var(--ink); font:inherit; font-size:16px;
     }
-    .form-title{
-      display:flex;
-      flex-direction:column;
-      gap:4px;
-    }
-    .form-title h3{
-      margin:0;
-      font-size:18px;
-      letter-spacing:-0.2px;
-    }
-    .form-title p{
-      margin:0;
-      color:var(--muted2);
-      font-size:13px;
-    }
-    .grid{
-      display:grid;
-      grid-template-columns: 1fr 1fr;
-      gap:10px;
-    }
-    label{
-      font-size:12px;
-      color:var(--muted2);
-      display:block;
-      margin:0 0 6px;
-    }
-    input, select{
-      width:100%;
-      padding:12px 12px;
-      border-radius: 14px;
-      border:1px solid rgba(255,255,255,0.14);
-      background: rgba(0,0,0,0.25);
-      color: var(--text);
-      outline:none;
-    }
-    input::placeholder{color: rgba(255,255,255,0.45)}
-    input:focus, select:focus{
-      border-color: rgba(245,200,76,0.45);
-      box-shadow: 0 0 0 4px rgba(245,200,76,0.10);
-    }
-    .full{grid-column: 1 / -1}
-    .small-note{
-      color: var(--muted2);
-      font-size:12px;
-      line-height:1.35;
-      margin-top: -6px;
-    }
+    input::placeholder{color:#756b66}
+    .fields .btn{width:100%}
+    .enquiry .phones{margin-top:18px; font-size:16px}
+    .phones a{font-weight:700; white-space:nowrap}
 
-    /* Section headings */
-    .kicker{
-      color: var(--gold2);
-      font-weight:800;
-      letter-spacing:0.4px;
-      font-size:13px;
-      text-transform:uppercase;
-      margin:0 0 10px;
+    /* CUET 2027 batch */
+    .batch{padding:clamp(48px,6vw,80px) var(--gutter) 0; overflow:hidden}
+    .batch-grid{display:grid; grid-template-columns:.92fr 1.08fr; gap:clamp(24px,4vw,56px); align-items:end}
+    .batch-copy{padding-bottom:clamp(40px,5vw,72px)}
+    .batch h2{font-size:clamp(42px,6vw,78px); line-height:.98; font-weight:800}
+    .batch h2 span{display:block; color:var(--gold); font-size:.68em; margin-top:.12em}
+    .batch .lede b{color:#fff}
+    .seats{
+      display:grid; grid-template-columns:auto 1fr; gap:18px; align-items:center;
+      margin-top:28px; padding-top:24px; border-top:1px solid #8a5a5d;
     }
-    .h2{
-      margin:0 0 12px;
-      font-size: clamp(22px, 3vw, 34px);
-      letter-spacing:-0.4px;
-      line-height:1.1;
-    }
-    .p{
-      margin:0 0 18px;
-      color:var(--muted);
-      line-height:1.6;
-      max-width: 70ch;
-    }
+    .seats strong{font-size:64px; line-height:.85; font-weight:800; font-stretch:116%; color:var(--gold)}
+    .batch-photo{margin:0 -5vw 0 -5vw}
+    .batch-photo img{width:100%}
+    .colleges-strip{background:var(--gold); color:var(--maroon-deep); padding:18px var(--gutter)}
+    .colleges-strip p{max-width:1200px; margin:0 auto; font-size:clamp(17px,1.7vw,21px); font-weight:700; line-height:1.4}
 
-    /* Cards grid */
-    .cards3{
-      display:grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap:12px;
-    }
-    .mini{
-      padding:16px;
-      border-radius: var(--radius);
-      border:1px solid var(--line);
-      background: rgba(255,255,255,0.04);
-      min-height: 112px;
-    }
-    .mini h4{margin:0 0 6px; font-size:15px}
-    .mini p{margin:0; color:var(--muted); font-size:13px; line-height:1.5}
+    /* Results */
+    .results{display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); gap:clamp(32px,5vw,72px); align-items:start; margin-top:40px}
+    .results figure{background:#fff; border:1px solid var(--line)}
+    figcaption{padding:14px 18px; font-size:16px; line-height:1.45; color:var(--ink); background:#fff; border-top:1px solid var(--line)}
+    .college-list > div{padding:13px 0; border-bottom:1px solid var(--line)}
+    .college-list > div:first-child{border-top:3px solid var(--maroon)}
+    .college-list dt{font-weight:700; color:var(--maroon); line-height:1.35}
+    .college-list dd{line-height:1.45}
 
-    /* Image layouts */
-    .img-grid{
-      display:grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap:12px;
-      align-items:start;
-    }
-    .img-stack{
-      display:grid;
-      grid-template-columns: 1fr;
-      gap:12px;
-    }
-    .img-card{
-      border:1px solid var(--line);
-      border-radius: var(--radius2);
-      overflow:hidden;
-      background: rgba(255,255,255,0.03);
-      box-shadow: var(--shadow);
-    }
-    .img-card img{
-      width:100%;
-      height:auto;
-      display:block;
-    }
-    .img-caption{
-      padding:10px 12px;
-      color:var(--muted2);
-      font-size:12px;
-      border-top:1px solid var(--line);
-      background: rgba(0,0,0,0.20);
-    }
+    /* Student words */
+    .lead-quote{display:grid; grid-template-columns:210px 1fr; gap:clamp(24px,4vw,56px); align-items:center}
+    .face{border-radius:999px; object-fit:cover; aspect-ratio:188/277; background:var(--maroon)}
+    .lead-quote .face{width:210px}
+    .lead-quote blockquote p{font-size:clamp(26px,3.4vw,42px); font-weight:700; font-stretch:112%; line-height:1.18; letter-spacing:-.01em; color:var(--maroon); text-wrap:balance}
+    .who{margin-top:14px; font-size:16px; line-height:1.45}
+    .who b{display:block; font-size:18px; color:var(--maroon)}
+    .quotes{columns:2; column-gap:clamp(32px,5vw,72px); margin-top:52px}
+    .quotes > li{break-inside:avoid; display:grid; grid-template-columns:88px 1fr; gap:20px; padding:26px 0; border-top:1px solid var(--line)}
+    .quotes .face{width:88px}
 
-    /* Programs */
-    .programs{
-      display:grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap:12px;
-    }
-    .program{
-      padding:16px;
-      border-radius: var(--radius2);
-      border:1px solid var(--line);
-      background: rgba(255,255,255,0.04);
-      display:flex;
-      flex-direction:column;
-      gap:10px;
-    }
-    .tag{
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      padding:8px 10px;
-      border-radius: 999px;
-      border:1px solid rgba(245,200,76,0.25);
-      background: rgba(245,200,76,0.08);
-      color: var(--gold2);
-      font-size:12px;
-      width:max-content;
-      font-weight:700;
-    }
-    .program h4{margin:0; font-size:16px}
-    .program ul{margin:0; padding-left:18px; color:var(--muted); line-height:1.6; font-size:13px}
-    .program .btn{margin-top:auto}
+    /* Programmes */
+    .courses{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(20px,3vw,40px); margin-top:28px}
+    .courses li{border:2px solid var(--maroon); border-radius:6px; overflow:hidden; background:#fff}
+    .courses b{display:block; padding:10px 22px; background:var(--maroon); color:#fff; font-size:16px}
+    .courses span{display:block; padding:26px 22px; font-size:21px; font-weight:700; line-height:1.3}
+    .subhead{margin-top:clamp(52px,6vw,80px); font-size:clamp(24px,2.5vw,30px)}
+
+    /* Exam comparison */
+    table{width:100%; margin-top:36px; border-collapse:collapse; table-layout:fixed; text-align:left}
+    th,td{padding:18px 20px; vertical-align:top; line-height:1.45}
+    thead th{font-size:24px; font-weight:750; font-stretch:112%; color:#fff; padding-block:16px}
+    thead th:nth-child(1){width:19%}
+    thead th:nth-child(2){background:var(--maroon)}
+    thead th:nth-child(3){background:var(--brown)}
+    thead th:nth-child(4){background:var(--maroon-deep)}
+    tbody th{padding-left:0; font-weight:700; color:var(--maroon)}
+    tbody tr{border-bottom:1px solid #d8c6a8}
+    tbody td{background:#fff}
+    tbody td + td{border-left:1px solid var(--line)}
+
+    /* CLAT */
+    .clat-top{display:grid; grid-template-columns:1fr 1fr; gap:clamp(32px,5vw,72px); align-items:end}
+    .toppers{display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(12px,2vw,24px)}
+    .toppers img{width:100%; max-width:168px}
+    .toppers b{display:block; margin-top:12px; font-size:18px; line-height:1.25; color:var(--gold)}
+    .toppers span{font-size:16px}
+    .why{columns:2; column-gap:clamp(32px,5vw,72px); margin-top:22px}
+    .why li{break-inside:avoid; padding:13px 0; border-bottom:1px solid var(--line)}
+    .why b{color:var(--maroon)}
+    .clat-row{display:grid; grid-template-columns:1fr 1fr; gap:clamp(40px,5vw,72px); align-items:center; margin-top:clamp(52px,6vw,80px)}
+    .clat-row .lead-quote{grid-template-columns:190px 1fr; gap:32px}
+    .clat-row .face{width:190px}
+    .clat-row blockquote p{font-size:clamp(23px,2.3vw,30px)}
+    .clat-row .courses{grid-template-columns:minmax(0,1fr); gap:20px}
+    .clat-row .courses span{padding-block:20px}
+
+    /* How it works and mentors */
+    .how{display:grid; grid-template-columns:1fr 1fr; gap:clamp(32px,5vw,72px)}
+    .how-list{margin-top:28px}
+    .how-list h3{margin-bottom:4px}
+    .how-list li{padding:18px 0; border-top:1px solid var(--line)}
+    .mentors{background:var(--gold); color:var(--maroon-deep); padding:clamp(22px,3vw,36px); border-radius:8px; display:flex; flex-direction:column; justify-content:space-between; gap:28px}
+    .mentors h2{color:var(--maroon-deep); font-size:clamp(24px,2.6vw,32px)}
+    .mentors img{width:100%}
+    .mentors ul{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:16px}
+    .mentors b{display:block; margin-bottom:4px; font-size:18px; line-height:1.2}
+    .mentors span{display:block; font-size:15px; line-height:1.4}
 
     /* FAQ */
-    .faq{
-      display:grid;
-      grid-template-columns: 1fr 1fr;
-      gap:12px;
-    }
-    details{
-      border:1px solid var(--line);
-      border-radius: var(--radius2);
-      background: rgba(255,255,255,0.04);
-      overflow:hidden;
-    }
+    .faq{display:grid; grid-template-columns:.7fr 1.3fr; gap:clamp(28px,5vw,72px)}
+    details{border-bottom:1px solid var(--line)}
+    details:first-child{border-top:3px solid var(--maroon)}
     summary{
-      cursor:pointer;
-      padding:14px 14px;
-      font-weight:800;
-      color: var(--text);
-      list-style:none;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:10px;
+      display:flex; justify-content:space-between; gap:20px; padding:18px 0;
+      font-weight:700; font-size:18px; line-height:1.4; cursor:pointer; list-style:none;
     }
     summary::-webkit-details-marker{display:none}
-    details p{
-      margin:0;
-      padding:0 14px 14px;
-      color:var(--muted);
-      line-height:1.55;
-      font-size:13px;
+    summary::after{content:"+"; font-size:26px; line-height:1; color:var(--maroon)}
+    details[open] summary::after{content:"\2212"}
+    details p{padding:0 40px 20px 0; color:var(--ink-soft)}
+
+    /* Visit and footer */
+    .visit{display:grid; grid-template-columns:1.2fr .8fr; gap:clamp(32px,5vw,72px); align-items:center}
+    .visit h2{font-size:clamp(32px,4.4vw,56px)}
+    .visit-place{max-width:400px}
+    .visit-place img{width:100%; mask-image:linear-gradient(#000 68%,transparent 97%)}
+    address{position:relative; margin-top:-72px; font-style:normal; font-size:18px}
+    address a{display:inline-block; margin-top:6px; font-size:24px; font-weight:700; color:var(--gold); text-decoration:none}
+    footer{background:var(--maroon-deep); color:#f3e4d8; padding:28px var(--gutter); font-size:16px}
+    .footer-row{max-width:1200px; margin:0 auto; display:flex; flex-wrap:wrap; gap:16px 32px; align-items:center; justify-content:space-between}
+    footer img{width:150px}
+    .mobilebar{display:none}
+
+    @media (max-width:1080px){
+      .menu-btn{
+        display:inline-flex; align-items:center; min-height:44px; padding:0 16px;
+        border:2px solid var(--maroon); border-radius:6px; background:#fff; color:var(--maroon);
+        font:700 16px/1 Archivo, "Segoe UI", Arial, sans-serif; cursor:pointer;
+      }
+      .header-cta{margin-left:auto}
+      .nav{
+        display:none; position:absolute; left:0; right:0; top:100%;
+        background:#fff; border-bottom:3px solid var(--maroon); padding:6px var(--gutter) 14px;
+        grid-template-columns:1fr 1fr; gap:0 24px;
+      }
+      .nav.open{display:grid}
+      .nav a{border-bottom:1px solid var(--line)}
     }
-    .plus{color:var(--gold2); font-weight:900}
+    @media (max-width:860px){
+      footer{padding-bottom:104px}
+      .header-cta{display:none}
+      .intro,.batch-grid,.results,.clat-row,.clat-top,.how,.faq,.visit{grid-template-columns:minmax(0,1fr)}
+      .batch-copy{padding-bottom:0}
+      .batch-photo{margin:0 calc(var(--gutter) * -.6)}
+      .quotes,.why{columns:1}
 
-    /* Final CTA */
-    .final{
-      padding:22px;
-      border-radius: var(--radius2);
-      border:1px solid var(--line);
-      background:
-        radial-gradient(900px 400px at 20% 10%, rgba(245,200,76,0.18), transparent 60%),
-        radial-gradient(800px 500px at 80% 40%, rgba(120,10,24,0.40), transparent 60%),
-        rgba(255,255,255,0.04);
-      box-shadow: var(--shadow);
-      display:grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap:14px;
-      align-items:center;
+      /* Comparison: each question becomes a block with the three exams under it */
+      thead{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+      table,tbody,tr,tbody th,td{display:block}
+      tbody tr{border:0; margin-bottom:26px}
+      tbody th{padding:0 0 10px; font-size:20px}
+      td{display:grid; grid-template-columns:66px 1fr; gap:14px; padding:13px 14px; border-bottom:1px solid var(--line)}
+      tbody td + td{border-left:0}
+      td::before{content:attr(data-exam); font-weight:700; color:var(--maroon)}
+
+      .mobilebar{
+        position:fixed; inset:auto 0 0; z-index:40; display:grid; grid-template-columns:1fr 2fr; gap:8px;
+        padding:10px 12px calc(10px + env(safe-area-inset-bottom)); background:#fff; border-top:1px solid var(--line);
+      }
+      .mobilebar .btn{padding:0 14px; min-height:48px; font-size:15px}
     }
-
-    /* Footer */
-    footer{
-      padding:28px 0 90px;
-      border-top:1px solid var(--line);
-      color:var(--muted2);
-      font-size:12px;
+    @media (max-width:560px){
+      .courses,.clat-row .courses{grid-template-columns:minmax(0,1fr); gap:14px}
+      .courses span,.clat-row .courses span{padding-block:17px; font-size:19px}
+      .clat-row .lead-quote{grid-template-columns:104px 1fr; gap:20px}
+      .clat-row .face{width:104px}
+      .mentors span{font-size:14px}
+      .lead-quote{grid-template-columns:104px 1fr; gap:20px; align-items:start}
+      .lead-quote .face{width:104px}
+      .lead-quote blockquote p{font-size:23px}
+      .quotes > li{grid-template-columns:72px 1fr; gap:16px}
+      .quotes .face{width:72px}
+      .mentors b{font-size:15px}
+      .toppers b{font-size:16px}
+      .actions .btn{flex:1 1 auto}
     }
-    .footer-row{
-      display:flex;
-      flex-wrap:wrap;
-      gap:10px;
-      justify-content:space-between;
-      align-items:center;
-    }
-    .contacts a{
-      color:var(--gold2);
-      font-weight:800;
-      margin-left:10px;
-      white-space:nowrap;
-    }
-
-    /* Sticky mobile bar */
-    .mobilebar{
-      position:fixed;
-      left:0; right:0; bottom:0;
-      z-index:999;
-      padding:10px 12px;
-      background: rgba(10,2,3,0.85);
-      border-top: 1px solid var(--line);
-      display:none;
-    }
-    .mobilebar .wrap{
-      display:grid;
-      grid-template-columns: 1fr 1fr 1.2fr;
-      gap:10px;
-      max-width: var(--max);
-      margin:0 auto;
-    }
-
-    /* Utilities */
-    .split{
-      display:flex;
-      gap:10px;
-      flex-wrap:wrap;
-      align-items:center;
-    }
-    .divider{
-      height:1px;
-      background: var(--line);
-      margin: 18px 0;
-    }
-    .muted{color:var(--muted)}
-    .center{display:flex; justify-content:center}
-
-    /* Responsive */
-    @media (max-width: 920px){
-      .hero-grid{grid-template-columns:1fr}
-      .final{grid-template-columns:1fr}
-      .img-grid{grid-template-columns:1fr}
-      .cards3{grid-template-columns:1fr}
-      .programs{grid-template-columns:1fr}
-      .faq{grid-template-columns:1fr}
-      .nav{display:none}
-      .mobilebar{display:block}
-    }
-    /* --- Fix logo size (add at bottom of your existing style block) --- */
-.brand img,
-img[alt="Tutorium Logo"]{
-  height: 42px;       /* try 38–52 */
-  width: auto;
-  max-width: 160px;
-  object-fit: contain;
-  display: block;
-}
-
-.header-inner{
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-/* Global safe image rule */
-img { max-width: 100%; height: auto; }
-
-/* Logo size override */
-.brand img,
-img[alt="Tutorium Logo"]{
-  height: 42px;
-  width: auto;
-  max-width: 160px;
-  object-fit: contain;
-  display: block;
-}
-
-.header-inner{
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-/* Make section images show fully (no crop) */
-.section img,
-.card img,
-.image-card img,
-img.proof-banner,
-img.results-wall,
-img.program-overview,
-img.proof-cta {
-  width: 100%;
-  height: auto;
-  object-fit: contain;   /* KEY: contain = no crop */
-  display: block;
-}
-
-/* If any wrapper is clipping, allow it */
-.section,
-.card,
-.image-card {
-  overflow: visible;
-}
-    /* =========================
-   CUET RESULTS POPUP
-========================= */
-
-.results-popup-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 99999;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  padding: 20px;
-
-  background: rgba(15, 8, 10, 0.82);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.3s ease, visibility 0.3s ease;
-}
-
-.results-popup-overlay.is-visible {
-  opacity: 1;
-  visibility: visible;
-}
-
-.results-popup-box {
-  position: relative;
-
-  width: min(92vw, 520px);
-  max-height: 90vh;
-
-  border-radius: 18px;
-  overflow: hidden;
-
-  background: #ffffff;
-
-  box-shadow:
-    0 30px 90px rgba(0, 0, 0, 0.45),
-    0 0 0 1px rgba(255, 255, 255, 0.12);
-
-  transform: translateY(18px) scale(0.97);
-  transition: transform 0.3s ease;
-}
-
-.results-popup-overlay.is-visible .results-popup-box {
-  transform: translateY(0) scale(1);
-}
-
-.results-popup-image {
-  display: block;
-
-  width: 100%;
-  height: auto;
-  max-height: 90vh;
-
-  object-fit: contain;
-  background: #ffffff;
-}
-
-.results-popup-close {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-
-  width: 42px;
-  height: 42px;
-
-  display: grid;
-  place-items: center;
-
-  border: 0;
-  border-radius: 50%;
-
-  background: rgba(255, 255, 255, 0.95);
-  color: #4c101e;
-
-  font-size: 28px;
-  font-weight: 700;
-  line-height: 1;
-
-  cursor: pointer;
-
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
-}
-
-.results-popup-close:hover {
-  background: #ffffff;
-  transform: scale(1.05);
-}
-
-body.popup-open {
-  overflow: hidden;
-}
-
-/* Mobile adjustment */
-@media (max-width: 600px) {
-  .results-popup-overlay {
-    padding: 12px;
-  }
-
-  .results-popup-box {
-    width: min(94vw, 430px);
-    max-height: 88vh;
-    border-radius: 14px;
-  }
-
-  .results-popup-image {
-    max-height: 88vh;
-  }
-
-  .results-popup-close {
-    top: 8px;
-    right: 8px;
-    width: 38px;
-    height: 38px;
-    font-size: 25px;
-  }
-}
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
 </head>
 
-<body>
-<!-- CUET Results Popup -->
-<div
-  class="results-popup-overlay"
-  id="resultsPopup"
-  role="dialog"
-  aria-modal="true"
-  aria-label="Tutorium CUET results"
->
-  <div class="results-popup-box">
-    <button
-      class="results-popup-close"
-      id="resultsPopupClose"
-      type="button"
-      aria-label="Close popup"
-    >
-      &times;
-    </button>
-
-    <img
-      class="results-popup-image"
-      src="assets/cuet-results-popup.jpeg"
-      alt="Tutorium's successful CUET batch in Kerala"
-    />
-  </div>
-</div>
-  <!-- Header -->
+<body id="top">
+  <!-- Navigation bar -->
   <header class="header">
-    <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Tutorium Home">
-        <img src="assets/tutorium-logo.png.jpeg" alt="Tutorium Logo" />
-        <div class="title">
-          <span>Tutorium </span>
-          <span>CUET/CLAT Coaching</span>
-        </div>
-      </a>
+    <div class="header-inner">
+      <a class="brand" href="#top"><img src="assets/logo-maroon.png" width="640" height="139" alt="Tutorium home" /></a>
 
-      <nav class="nav" aria-label="Primary navigation">
+      <nav class="nav" id="nav" aria-label="Primary navigation">
         <a href="#cuet">CUET</a>
         <a href="#clat">CLAT</a>
-        <a href="#results">Results</a>
+        <a href="#compare">Compare exams</a>
         <a href="#how">How it works</a>
         <a href="#faq">FAQ</a>
-        <a href="https://tutorium.in/blog" target="_blank" rel="noopener">Blog</a>
       </nav>
 
-      <div class="split">
-        <a class="btn btn-ghost btn-sm" id="callTop" href="tel:+918891258222">Call</a>
-        <a class="btn btn-primary btn-sm" href="#form">Book Free Counselling</a>
+      <div class="header-cta">
+        <a class="btn btn-line" href="tel:+918891258222">Call</a>
+        <a class="btn btn-maroon" href="#form">Book Free Counselling</a>
       </div>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     </div>
   </header>
 
-  <!-- Hero -->
-  <main id="top" class="hero">
-    <div class="container hero-grid">
-      <section class="hero-left">
-        <div class="pill">
-          <span>Offline centre at Trivandrum</span> • <b>CUET + CLAT</b> • <span>Mentorship + Mocks</span>
+  <main>
+    <!-- Toppers banner -->
+    <div class="top-banner">
+      <img
+        src="assets/tutorium-header-banner.jpg"
+        width="1351"
+        height="599"
+        alt="Tutorium CUET, CLAT and IPMAT toppers: Rose Paul (St Stephen's College), Avinash Sanjay (Shri Ram College of Commerce) and Ameya Suresh (Lady Shri Ram College)"
+      />
+    </div>
+
+    <!-- Intro and enquiry form -->
+    <section class="band intro-band">
+      <div class="wrap intro">
+        <div class="intro-copy">
+          <h1>Kerala's No.&nbsp;1 coaching for CUET and CLAT</h1>
+          <p class="lede">Tutorium trains CUET and CLAT students with daily practice, mock analysis, mentoring and accountability — so students improve speed, accuracy and confidence.</p>
+          <ul class="facts">
+            <li><b>St. Stephen's, SRCC and LSR:</b> where our CUET students got in.</li>
+            <li><b>NUALS Kochi and NLU Odisha:</b> where our CLAT students got in.</li>
+            <li><b>Malayalam-friendly:</b> support whenever a student needs it.</li>
+          </ul>
         </div>
 
-        <h1>
-          Tutorium - Kerala's No. 1 Platform for <span class="gold">CUET/CLAT</span>
-        </h1>
-
-        <p class="sub">
-          Tutorium trains CUET + CLAT with daily practice, mock analysis, mentoring and accountability —
-          so students improve speed, accuracy and confidence.
-        </p>
-
-        <div class="hero-cta">
-          <a class="btn btn-primary btn-lg" href="#form">Book Free Counselling</a>
-          <a class="btn btn-ghost btn-lg" href="https://wa.me/918891258222?text=Hi%20Tutorium%2C%20I%20want%20free%20counselling%20for%20CUET%2FCLAT." target="_blank" rel="noopener">WhatsApp</a>
-          <a class="btn btn-ghost btn-lg" href="tel:+918891241555">Call</a>
-        </div>
-
-        <div class="trust-row">
-          <div class="trust"><b>Top faculty</b> + expert curated material</div>
-          <div class="trust"><b>Mentor review</b> + weekly targets</div>
-          <div class="trust"><b>Mock → analysis</b> → improvement</div>
-        </div>
-      </section>
-
-      <!-- Lead Form -->
-      <aside class="card form-card" id="form">
-        <div class="form-title">
-          <h3>Book Free Counselling</h3>
+        <aside class="enquiry" id="form">
+          <h2>Book Free Counselling</h2>
           <p>We will guide you step by step.</p>
-        </div>
-
-        <form id="leadForm">
-          <div class="grid">
-            <div>
-              <label for="name">Student Name</label>
-              <input id="name" name="name" placeholder="Eg: Amal" required />
+          <form id="leadForm">
+            <div class="fields">
+              <div>
+                <label for="name">Student name</label>
+                <input id="name" name="name" placeholder="Eg: Amal" autocomplete="name" required />
+              </div>
+              <div>
+                <label for="whatsapp">WhatsApp number</label>
+                <input id="whatsapp" name="whatsapp" placeholder="98xxxxxxxx" inputmode="tel" autocomplete="tel" required />
+              </div>
+              <div>
+                <label for="program">Interested in</label>
+                <select id="program" name="program" required>
+                  <option value="" selected disabled>Select</option>
+                  <option value="CUET 2027 Offline Batch">CUET 2027 Offline Batch</option>
+                  <option value="CUET">CUET</option>
+                  <option value="CLAT">CLAT</option>
+                  <option value="IPMAT">IPMAT</option>
+                </select>
+              </div>
+              <div>
+                <label for="class">Class</label>
+                <select id="class" name="class" required>
+                  <option value="" selected disabled>Select</option>
+                  <option>Class 11</option>
+                  <option>Class 12</option>
+                  <option>Drop / Repeat</option>
+                </select>
+              </div>
+              <div class="full">
+                <label for="time">Best time to call</label>
+                <input id="time" name="time" placeholder="Eg: Today 6 PM" />
+              </div>
+              <div class="full">
+                <button class="btn btn-gold" type="submit">Send on WhatsApp</button>
+              </div>
             </div>
+          </form>
+          <p class="phones">Or call <a href="tel:+918891258222">88912 58222</a> or <a href="tel:+918891241555">88912 41555</a></p>
+        </aside>
+      </div>
+    </section>
 
-            <div>
-              <label for="whatsapp">WhatsApp Number</label>
-              <input id="whatsapp" name="whatsapp" placeholder="Eg: 98xxxxxxxx" inputmode="numeric" required />
+    <!-- CUET 2027 Offline Batch -->
+    <section id="cuet">
+      <div class="maroon batch">
+        <div class="wrap batch-grid">
+          <div class="batch-copy">
+            <h2>CUET 2027 <span>Offline Batch</span></h2>
+            <p class="lede"><b>Pre-booking for offline batches has started.</b> Join Kerala's most successful CUET batch at our Trivandrum centre.</p>
+            <div class="seats">
+              <strong>50</strong>
+              <p>seats only. Start your preparation now and keep one for yourself.</p>
             </div>
-
-            <div>
-              <label for="program">Interested In</label>
-              <select id="program" name="program" required>
-                <option value="" selected disabled>Select</option>
-                <option value="CUET">CUET</option>
-                <option value="CLAT">CLAT</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="class">Class</label>
-              <select id="class" name="class" required>
-                <option value="" selected disabled>Select</option>
-                <option>Class 11</option>
-                <option>Class 12</option>
-                <option>Drop / Repeat</option>
-              </select>
-            </div>
-
-            <div class="full">
-              <label for="time">Preferred Call Time</label>
-              <input id="time" name="time" placeholder="Eg: Today 6 PM / Tomorrow 10 AM" />
-            </div>
-
-            <div class="full">
-              <button class="btn btn-primary btn-lg" type="submit">Send on WhatsApp</button>
+            <div class="actions">
+              <a class="btn btn-gold" href="https://wa.me/918891258222?text=Hi%20Tutorium%2C%20I%20want%20to%20pre-book%20a%20seat%20in%20the%20CUET%202027%20Offline%20Batch." target="_blank" rel="noopener">Pre-book a seat</a>
+              <a class="btn btn-line" href="tel:+918891258222">Call +91 88912 58222</a>
             </div>
           </div>
-        </form>
-
-        <div class="divider"></div>
-
-        <div class="split">
-          <a class="btn btn-ghost btn-sm" href="tel:+918891258222">Call: +91 88912 58222</a>
-          <a class="btn btn-ghost btn-sm" href="tel:+918891241555">Call: +91 88912 41555</a>
+          <div class="batch-photo">
+            <img src="assets/cuet-2027-students.webp" width="1046" height="455" alt="Tutorium CUET students" />
+          </div>
         </div>
-      </aside>
+      </div>
+      <div class="colleges-strip"><p>Aim for SRCC, St. Stephen's College and the Central Universities.</p></div>
+
+    <!-- CUET results -->
+    <div class="band sand">
+      <div class="wrap">
+        <h2>Where our CUET students got in</h2>
+        <div class="results">
+          <figure>
+            <img src="assets/cuet-results.jpg" width="1024" height="1280" loading="lazy" alt="Tutorium poster: Most successful CUET batch in Kerala, with photos of students, their colleges and their mentors" />
+            <figcaption>The most successful CUET batch in Kerala, with the mentors who taught them.</figcaption>
+          </figure>
+          <dl class="college-list">
+            <div><dt>St. Stephen's College, Delhi</dt><dd>Rose&nbsp;Paul, Abrid&nbsp;Jac&nbsp;Tom</dd></div>
+            <div><dt>Shri Ram College of Commerce (SRCC)</dt><dd>Avinash&nbsp;Sanjay</dd></div>
+            <div><dt>Lady Shri Ram College (LSR)</dt><dd>Ameya&nbsp;Suresh</dd></div>
+            <div><dt>Ramanujan College and Mata Sundari College, Delhi</dt><dd>Daya&nbsp;Sarin, Aswathi&nbsp;S&nbsp;Nair</dd></div>
+            <div><dt>Banaras Hindu University</dt><dd>Paithruk&nbsp;S&nbsp;Supa, Jeslin&nbsp;Jaison</dd></div>
+            <div><dt>Central Universities of Kerala, Tamil Nadu and Pondicherry</dt><dd>Sanjana&nbsp;K, Gopika&nbsp;J, Viswananthan, Aswajith&nbsp;S</dd></div>
+            <div><dt>St. Xavier's College, Mumbai</dt><dd>Johan&nbsp;Thomas, Antony&nbsp;B&nbsp;Manpilly, Caroline&nbsp;Vargees</dd></div>
+            <div><dt>Christ University, Bangalore</dt><dd>Dhiva&nbsp;Rose, Ameya&nbsp;Girish, Bhadra&nbsp;P&nbsp;Sujith</dd></div>
+            <div><dt>Madras Christian College</dt><dd>Anjali&nbsp;KS, Efriya&nbsp;Biju, Sreelaya&nbsp;S, Powell&nbsp;Mathew</dd></div>
+            <div><dt>Symbiosis, Pune</dt><dd>Shreya&nbsp;Saran</dd></div>
+          </dl>
+        </div>
+      </div>
     </div>
+
+    <!-- CUET students and courses -->
+    <div class="band">
+      <div class="wrap">
+        <figure class="lead-quote">
+          <img class="face" src="assets/student-parvanendu.webp" width="390" height="577" loading="lazy" alt="Parvanendu P" />
+          <blockquote>
+            <p>“Tutorium's mentorship keeps me accountable in CUET preparation.”</p>
+            <div class="who"><b>Parvanendu P</b>Class 12, CUET SURE 3.0</div>
+          </blockquote>
+        </figure>
+
+        <ul class="quotes">
+          <li>
+            <img class="face" src="assets/student-caroline-vargees.webp" width="188" height="276" loading="lazy" alt="Caroline Vargees" />
+            <div>
+              <p>“Getting into St. Xavier's was a dream come true, and CUET Tutorium played a big role in making it happen. The mentorship and support I received were invaluable. The Political Science classes made tough topics easy and enjoyable, and the mentors were always approachable, supportive, and genuinely invested in my growth. It felt more like a community than just coaching. I'm truly grateful.”</p>
+              <div class="who"><b>Caroline Vargees</b>BA Political Science and Sociology, St. Xavier's, Mumbai</div>
+            </div>
+          </li>
+          <li>
+            <img class="face" src="assets/student-ameya-girish.webp" width="188" height="278" loading="lazy" alt="Ameya Girish" />
+            <div>
+              <p>“Heartfelt thanks to CUET Tutorium for helping me ace Christ University's entrance test and interview! Their guidance on GK, current affairs, reasoning, and interview prep was invaluable.”</p>
+              <div class="who"><b>Ameya Girish</b>Political Science (Hons), Christ University, Bangalore</div>
+            </div>
+          </li>
+          <li>
+            <img class="face" src="assets/student-powell-mathew.webp" width="188" height="276" loading="lazy" alt="Powell Mathew" />
+            <div>
+              <p>“Clear domain explanations, Quant shortcuts, and regular mocks improved my confidence, time management, and helped me revise the full syllabus effectively.”</p>
+              <div class="who"><b>Powell Mathew</b>B.Com Accounting &amp; Finance, Madras Christian College</div>
+            </div>
+          </li>
+          <li>
+            <img class="face" src="assets/student-bhadra-sujith.webp" width="188" height="275" loading="lazy" alt="Bhadra P Sujith" />
+            <div>
+              <p>“The course sharpened my General Awareness and subjective skills, and was key in preparing me for the Christ University interview and micro presentation. Interactive classes and supportive, sincere teachers made all the difference.”</p>
+              <div class="who"><b>Bhadra P Sujith</b>BA Psychology &amp; Economics, Christ University, Bangalore</div>
+            </div>
+          </li>
+          <li>
+            <img class="face" src="assets/student-antony-manpilly.webp" width="188" height="280" loading="lazy" alt="Antony B Manpilly" />
+            <div>
+              <p>“CUET Tutorium played a key role in helping me ace XET and secure admission to St. Xavier's College, Mumbai, for BA Mass Communication and Journalism.”</p>
+              <div class="who"><b>Antony B Manpilly</b>BA Mass Communication and Journalism, St. Xavier's College, Mumbai</div>
+            </div>
+          </li>
+        </ul>
+
+        <h2 class="subhead" id="programs">CUET courses</h2>
+        <ul class="courses">
+          <li><b>CUET UG</b><span>Crash Batch (April)</span></li>
+          <li><b>CUET UG</b><span>Repeaters Batch</span></li>
+          <li><b>CUET UG</b><span>1 Year &amp; 2 Year Batch</span></li>
+        </ul>
+      </div>
+    </div>
+    </section>
+
+    <!-- CLAT -->
+    <section id="clat">
+      <div class="band maroon">
+        <div class="wrap clat-top">
+          <div>
+            <h2>Why CLAT SURE dominates</h2>
+            <p class="lede">CLAT tests speed and accuracy under pressure. Our students train for both with toppers as mentors, and with mocks that show where they stand.</p>
+          </div>
+          <ul class="toppers">
+            <li><img src="assets/clat-gowripriya.webp" width="153" height="241" loading="lazy" alt="" /><b>Gowripriya S</b><span>NLU Odisha</span></li>
+            <li><img src="assets/clat-dheeraj.webp" width="153" height="241" loading="lazy" alt="" /><b>Dheeraj C Biju</b><span>NUALS Kochi</span></li>
+            <li><img src="assets/clat-amil-geo-tom.webp" width="153" height="241" loading="lazy" alt="" /><b>Amil Geo Tom</b><span>NUALS Kochi</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="band">
+        <div class="wrap">
+          <h2 class="subhead" style="margin-top:0">What a CLAT SURE student gets</h2>
+          <ul class="why">
+            <li><b>Mentorship by toppers,</b> with guidance every week</li>
+            <li><b>AI-enabled tests</b> that show exactly what to fix</li>
+            <li><b>All-India comparative mocks</b> to know your national standing</li>
+            <li><b>Hard copy materials</b> put together by experts</li>
+            <li><b>A study plan</b> with weekly targets</li>
+            <li><b>Induction sessions</b> with CLAT toppers</li>
+          </ul>
+
+          <div class="clat-row">
+          <figure class="lead-quote clat-quote">
+            <img class="face" src="assets/student-esteena-biju.webp" width="336" height="497" loading="lazy" alt="Esteena Biju" />
+            <blockquote>
+              <p>“Tutorium gave me a complete learning ecosystem.”</p>
+              <div class="who"><b>Esteena Biju</b>Class 12, CLAT SURE Batch</div>
+            </blockquote>
+          </figure>
+          <div>
+          <h2 class="subhead" style="margin-top:0">CLAT courses</h2>
+          <ul class="courses">
+            <li><b>CLAT UG</b><span>Repeaters Batch (April)</span></li>
+            <li><b>CLAT UG</b><span>1 Year &amp; 2 Year Batch</span></li>
+          </ul>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exam comparison -->
+    <section class="band sand" id="compare">
+      <div class="wrap">
+        <h2>CUET, CLAT or IPMAT?</h2>
+        <p class="lede">Three exams after Class 12, leading to three different degrees. Here is what parents and students ask us about most.</p>
+        <table>
+          <thead>
+            <tr><th scope="col"><span hidden>Question</span></th><th scope="col">CUET UG</th><th scope="col">CLAT UG</th><th scope="col">IPMAT</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Which degree?</th><td data-exam="CUET">B.Com, B.A., B.Sc. and other UG degrees</td><td data-exam="CLAT">BA LL.B. or BBA LL.B. (5 years)</td><td data-exam="IPMAT">Integrated Management Programme (5 years)</td></tr>
+            <tr><th scope="row">Which colleges?</th><td data-exam="CUET">Delhi University, BHU, JNU, Jamia and other participating universities</td><td data-exam="CLAT">NLSIU, NALSAR, WBNUJS, NLU Jodhpur, GNLU and other NLUs</td><td data-exam="IPMAT">IIM Indore, IIM Rohtak, IIM Ranchi, IIM Jammu and other participating institutes</td></tr>
+            <tr><th scope="row">Which careers?</th><td data-exam="CUET">Finance, banking, economics, civil services, research, corporate sector</td><td data-exam="CLAT">Litigation, corporate law, judiciary, legal advisory, public policy</td><td data-exam="IPMAT">Management, consulting, finance, marketing, entrepreneurship</td></tr>
+            <tr><th scope="row">What is the exam like?</th><td data-exam="CUET">On computer. Languages, domain subjects and a General Test, up to 5 subjects.</td><td data-exam="CLAT">Pen and paper. 120 comprehension-based MCQs in 5 sections.</td><td data-exam="IPMAT">On computer. Quantitative ability, verbal ability and logical reasoning; varies by IIM.</td></tr>
+            <tr><th scope="row">Which batches do we run?</th><td data-exam="CUET">Crash (April), Repeaters, 1 year and 2 year</td><td data-exam="CLAT">Repeaters (April), 1 year and 2 year</td><td data-exam="IPMAT">Crash (April), Repeaters, 1 year and 2 year</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="band" id="how">
+      <div class="wrap how">
+        <div>
+          <h2>How we teach</h2>
+          <ul class="how-list">
+            <li><h3>Personal mentorship by toppers</h3><p>Weekly guidance and accountability.</p></li>
+            <li><h3>AI-enabled tests + analytics</h3><p>Know exactly what to fix.</p></li>
+            <li><h3>Expert curated materials</h3><p>Structured practice material.</p></li>
+            <li><h3>All-India comparative mocks</h3><p>Track national standing.</p></li>
+          </ul>
+        </div>
+        <div class="mentors">
+          <h2>Mentored by</h2>
+          <div>
+            <img src="assets/mentors.webp" width="1254" height="578" loading="lazy" alt="Aju VS, Teena Thomas and Akshay Thomas" />
+            <ul>
+              <li><b>Aju VS</b><span>Academic Director</span><span>Pondicherry Central University</span></li>
+              <li><b>Teena Thomas</b><span>Director</span><span>St. Stephen's College, Delhi University</span></li>
+              <li><b>Akshay Thomas</b><span>Director</span><span>St. Stephen's College, Delhi University</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="band sand" id="faq">
+      <div class="wrap faq">
+        <div>
+          <h2>Common questions</h2>
+        </div>
+        <div>
+          <details open><summary>Can students balance boards with CUET or CLAT?</summary><p>Yes. We set study targets so that boards and entrance preparation move together.</p></details>
+          <details><summary>Do you offer Malayalam-friendly support?</summary><p>Yes, whenever a student needs it. The preparation itself stays at a national competitive level.</p></details>
+          <details><summary>Are classes online or offline?</summary><p>Both. Offline batches run at our Trivandrum centre, and we also teach live online classes for students elsewhere in Kerala.</p></details>
+          <details><summary>Are classes recorded?</summary><p>Classes are live, so students stay regular. Recordings are available afterwards for revision.</p></details>
+          <details><summary>How does mentorship work?</summary><p>Mentors review each student's performance, set study targets and guide what to fix next.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit -->
+    <section class="band maroon">
+      <div class="wrap visit">
+        <div>
+          <h2>Come and meet us, or just call.</h2>
+          <p class="lede">Bring your questions about colleges, subjects and batches. Counselling is free.</p>
+        </div>
+        <div class="visit-place">
+        <img src="assets/tutorium-building.jpg" width="635" height="1200" loading="lazy" alt="Tutorium on the upper floors of CPS Capital, Statue Junction" />
+        <address>
+          4th Floor, CPS Capital, opp. MG Road,<br />opp. Secretariat, Statue Junction, Trivandrum<br />
+          <a href="tel:+918891258222">+91 88912 58222</a><br />
+          <a href="tel:+918891241555">+91 88912 41555</a>
+        </address>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- How it works -->
-  <section id="how" class="section">
-    <div class="container">
-      <p class="kicker">How we achieve results</p>
-      <h2 class="h2">A system that forces improvement</h2>
-      <p class="p">
-        Students need a plan, daily practice, and a mentor loop that turns mocks into score growth.
-      </p>
-
-      <div class="cards3">
-        <div class="mini">
-          <h4>Mock → Analysis → Improvement Loop</h4>
-          <p>Every test becomes feedback. Weak areas are identified and fixed to improve performance.</p>
-        </div>
-        <div class="mini">
-          <h4>Mentorship + Accountability</h4>
-          <p>Regular targets, tracking, and follow-up</p>
-        </div>
-        <div class="mini">
-          <h4>Resource Lab and Materials prepared by Experts</h4>
-          <p>Top quality resources for studying, revision and preparation</p>
-        </div>
-      </div>
-
-      <div class="center" style="margin-top:16px;">
-        <a class="btn btn-primary btn-lg" href="#form">Book Free Counselling</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Results / Proof -->
-  <section id="results" class="section">
-    <div class="container">
-      <p class="kicker">Proof</p>
-      <h2 class="h2">Results you can see</h2>
-      <p class="p">Here are real Tutorium outcomes and testimonials</p>
-    </div>
-  </section>
-
-  <!-- CUET -->
-  <section id="cuet" class="section">
-    <div class="container">
-      <p class="kicker">CUET</p>
-      <h2 class="h2">CUET Coaching for Commerce & Humanities</h2>
-      <p class="p">
-        CUET Results: Next success story could be yours. We focus on consistent practice + mentor feedback so improvement is a surety.
-      </p>
-
-      <div class="img-grid">
-        <div class="img-card">
-          <img src="assets/cuet-1.jpeg.jpeg" alt="CUET Result wall" />
-          <div class="img-caption">Result wall</div>
-        </div>
-
-        <div class="img-stack">
-          <div class="img-card">
-            <img src="assets/cuet-13.jpeg.jpeg" alt="CUET Testimonial" />
-            <div class="img-caption">Testimonial</div>
-          </div>
-          <div class="img-card">
-            <img src="assets/cuet-10.jpeg.jpeg" alt="CUET success stories" />
-            <div class="img-caption">Success stories</div>
-          </div>
-        </div>
-      </div>
-
-      <div style="margin-top:14px" class="cards3">
-        <div class="mini"><h4>Mock → Analysis → Improvement Loop</h4><p>Weekly tests + clear action items.</p></div>
-        <div class="mini"><h4>Mentorship + Accountability</h4><p>Targets + follow-ups for consistency.</p></div>
-        <div class="mini"><h4>Resource Lab</h4><p>Top quality resources for studying, revision and preparation</p></div>
-      </div>
-
-      <div class="center" style="margin-top:16px;">
-        <a class="btn btn-primary btn-lg" href="#form">Book Free Counselling</a>
-      </div>
-
-      <div class="divider"></div>
-
-      <p class="kicker">Testimonials</p>
-
-      <div class="img-grid">
-        <div class="img-card">
-          <img src="assets/cuet-8.jpeg.jpeg" alt="CUET testimonial 1" />
-          <div class="img-caption">Student testimonial</div>
-        </div>
-        <div class="img-stack">
-          <div class="img-card">
-            <img src="assets/cuet-11.jpeg.jpeg" alt="CUET Success stories" />
-            <div class="img-caption">Success stories</div>
-          </div>
-          <div class="img-card">
-            <img src="assets/cuet-3.jpeg.jpeg" alt="CUET testimonial 3" />
-            <div class="img-caption">Student testimonial</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="divider"></div>
-
-      <p class="kicker" id="programs">CUET Programs</p>
-      <div class="programs">
-        <div class="program">
-          <span class="tag">CUET</span>
-          <h4>CUET SURE Live Batch</h4>
-          <ul>
-            <li>Daily practice + weekly tests</li>
-            <li>Mentor guidance + study targets</li>
-            <li>Score improvement tracking</li>
-          </ul>
-          <a class="btn btn-primary" href="#form">Book Free Counselling</a>
-        </div>
-
-        <div class="program">
-          <span class="tag">CUET</span>
-          <h4>CUET Crash Batch</h4>
-          <ul>
-            <li>Fast revision + exam strategy</li>
-            <li>High-frequency mocks</li>
-            <li>Shortcuts + time management</li>
-          </ul>
-          <a class="btn btn-primary" href="#form">Book Free Counselling</a>
-        </div>
-
-        <div class="program">
-          <span class="tag">CUET</span>
-          <h4>CUET Test Series</h4>
-          <ul>
-            <li>All-India level tests</li>
-            <li>Detailed analysis</li>
-            <li>Weak-area action plan</li>
-          </ul>
-          <a class="btn btn-primary" href="#form">Book Free Counselling</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CLAT -->
-  <section id="clat" class="section">
-    <div class="container">
-      <p class="kicker">CLAT</p>
-      <h2 class="h2">CLAT Coaching built for rank</h2>
-      <p class="p">
-        CLAT is about speed + accuracy under pressure. We build that through toppers’ mentorship, analytics, and comparative mocks.
-      </p>
-
-      <div class="img-grid">
-        <div class="img-card">
-          <img src="assets/clat-1.jpeg.jpeg" alt="CLAT Super 20 program overview" />
-          <div class="img-caption">Program overview (Super 20)</div>
-        </div>
-
-        <div class="img-stack">
-          <div class="img-card">
-            <img src="assets/clat-3.jpeg.jpeg" alt="CLAT Success stories" />
-            <div class="img-caption">Success stories</div>
-          </div>
-          </div>
-      </div>
-
-      <div class="divider"></div>
-
-      <p class="kicker">Why CLAT students choose Tutorium</p>
-      <div class="cards3">
-        <div class="mini"><h4>Personal mentorship by toppers</h4><p>Weekly guidance and accountability.</p></div>
-        <div class="mini"><h4>AI-enabled tests + analytics</h4><p>Know exactly what to fix.</p></div>
-        <div class="mini"><h4>All-India comparative mocks</h4><p>Track national standing.</p></div>
-        <div class="mini"><h4>Expert curated materials</h4><p>Structured practice material.</p></div>
-        <div class="mini"><h4>Scientifically designed study plan</h4><p>Weekly targets that compound.</p></div>
-        <div class="mini"><h4>Induction sessions with toppers</h4><p>Mindset + exam approach.</p></div>
-      </div>
-
-      <div class="center" style="margin-top:16px;">
-        <a class="btn btn-primary btn-lg" href="#form">Book Free Counselling</a>
-      </div>
-
-      <div class="divider"></div>
-
-      <p class="kicker">CLAT Testimonial</p>
-<div class="img-card">
-  <img class="img-small" src="assets/clat-4.jpeg.jpeg" alt="CLAT testimonial">
-  <div class="img-caption">Student testimonial</div>
-</div>
-
-
-      <div class="divider"></div>
-
-      <p class="kicker">CLAT Programs</p>
-      <div class="programs">
-        <div class="program">
-          <span class="tag">CLAT</span>
-          <h4>CLAT SURE Super 20 Batch</h4>
-          <ul>
-            <li>Topper mentorship</li>
-            <li>Comparative mocks + analytics</li>
-            <li>Rank-focused study plan</li>
-          </ul>
-          <a class="btn btn-primary" href="#form">Book Free Counselling</a>
-        </div>
-
-        <div class="program">
-          <span class="tag">CLAT</span>
-          <h4>CLAT Foundation Batch</h4>
-          <ul>
-            <li>Strong base building</li>
-            <li>Daily practice structure</li>
-            <li>Consistency + score growth</li>
-          </ul>
-          <a class="btn btn-primary" href="#form">Book Free Counselling</a>
-        </div>
-
-        <div class="program">
-          <span class="tag">CLAT</span>
-          <h4>CLAT Test Series</h4>
-          <ul>
-            <li>All-India mock tests</li>
-            <li>Detailed evaluation</li>
-            <li>Improve accuracy & speed</li>
-          </ul>
-          <a class="btn btn-primary" href="#form">Book Free Counselling</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section id="faq" class="section">
-    <div class="container">
-      <p class="kicker">FAQ</p>
-      <h2 class="h2">Common Questions</h2>
-      <p class="p">If you still have a doubt, book a counselling call — we will guide you step by step.</p>
-
-      <div class="faq">
-        <details>
-          <summary>Can students balance boards + CUET/CLAT? <span class="plus">+</span></summary>
-          <p>Yes. With the right strategy, preparation and support, boards can be balanced with CUET/CLAT. We set study targets so both move together.</p>
-        </details>
-        <details>
-          <summary>Do you offer Malayalam-friendly support? <span class="plus">+</span></summary>
-          <p>Yes. We provide Malayalam-friendly support when needed — while keeping preparation at a national competitive level.</p>
-        </details>
-        <details>
-          <summary>Online or offline? <span class="plus">+</span></summary>
-          <p>We provide online classes, designed to work well for Kerala students with structured schedules and mentor follow-ups.</p>
-        </details>
-        <details>
-          <summary>Are classes recorded? <span class="plus">+</span></summary>
-          <p>No — we provide live classes to keep students accountable and consistent.Recorded classes will be available for revision.</p>
-        </details>
-
-        <details>
-          <summary>How does mentorship work? <span class="plus">+</span></summary>
-          <p>Mentors review performance, set study targets, and guide what to fix next — so improvement is measurable.</p>
-        </details>
-        <details>
-          <summary>Can I join only the test series? <span class="plus">+</span></summary>
-          <p>Yes. You can join the test series.</p>
-        </details>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Final CTA -->
-  <section class="section">
-    <div class="container">
-      <div class="final">
-        <div>
-          <p class="kicker">Final step</p>
-          <h2 class="h2">Talk to a mentor and get a clear plan today.</h2>
-          <p class="p">Achieve your dream college.</p>
-          <div class="split">
-            <a class="btn btn-primary btn-lg" href="#form">Book Free Counselling</a>
-            <a class="btn btn-ghost btn-lg" href="https://wa.me/918891258222?text=Hi%20Tutorium%2C%20I%20want%20free%20counselling%20for%20CUET%2FCLAT." target="_blank" rel="noopener">WhatsApp</a>
-            <a class="btn btn-ghost btn-lg" href="tel:+918891241555">Call</a>
-          </div>
-        </div>
-
-        <div class="card" style="padding:16px;">
-          <div class="pill"><b>Assured</b> • WhatsApp confirmation</div>
-          <div class="divider"></div>
-          <p class="muted" style="margin:0 0 8px;">
-            Prefer direct call?
-          </p>
-          <div class="split">
-            <a class="btn btn-ghost" href="tel:+918891258222">+91 88912 58222</a>
-            <a class="btn btn-ghost" href="tel:+918891241555">+91 88912 41555</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <footer>
-    <div class="container footer-row">
-      <div>© <span id="year"></span> Tutorium. All rights reserved.</div>
-      <div class="contacts">
-        <span class="muted">Call:</span>
-        <a href="tel:+918891258222">+91 88912 58222</a>
-        <a href="tel:+918891241555">+91 88912 41555</a>
-      </div>
+    <div class="footer-row">
+      <img src="assets/logo-light.png" width="640" height="139" loading="lazy" alt="Tutorium" />
+      <div>© <span id="year">2026</span> Tutorium. All rights reserved.</div>
     </div>
   </footer>
 
-  <!-- Sticky mobile CTA bar -->
-  <div class="mobilebar" aria-label="Mobile quick actions">
-    <div class="wrap">
-      <a class="btn btn-ghost" href="https://wa.me/918891258222?text=Hi%20Tutorium%2C%20I%20want%20free%20counselling%20for%20CUET%2FCLAT." target="_blank" rel="noopener">WhatsApp</a>
-      <a class="btn btn-ghost" href="tel:+918891258222">Call</a>
-      <a class="btn btn-primary" href="#form">Book Free Counselling</a>
-    </div>
+  <!-- Mobile quick actions -->
+  <div class="mobilebar" aria-label="Quick actions">
+    <a class="btn btn-line" href="tel:+918891258222">Call</a>
+    <a class="btn btn-maroon" href="#form">Book Free Counselling</a>
   </div>
 
   <script>
-  // Update year safely (won't crash if missing)
-  const yearEl = document.getElementById("year");
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
+    document.getElementById("year").textContent = new Date().getFullYear();
 
-  // WhatsApp submission safely
-  const leadForm = document.getElementById("leadForm");
-  if (leadForm) {
-    leadForm.addEventListener("submit", function (e) {
+    // Menu on phones and tablets
+    const nav = document.getElementById("nav");
+    const menuBtn = document.getElementById("menuBtn");
+    function setMenu(open) {
+      nav.classList.toggle("open", open);
+      menuBtn.setAttribute("aria-expanded", String(open));
+      menuBtn.textContent = open ? "Close" : "Menu";
+    }
+    menuBtn.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+    nav.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+
+    // The enquiry form opens WhatsApp with the details filled in
+    document.getElementById("leadForm").addEventListener("submit", (e) => {
       e.preventDefault();
-
-      const name = document.getElementById("name")?.value?.trim() || "";
-      const whatsapp = document.getElementById("whatsapp")?.value?.trim() || "";
-      const program = document.getElementById("program")?.value || "";
-      const cls = document.getElementById("class")?.value || "";
-      const time = document.getElementById("time")?.value?.trim() || "";
-
-      const businessNumber = "918891258222";
-
-      const msg =
-        `Hi Tutorium, I want free counselling.%0A` +
-        `Name: ${encodeURIComponent(name)}%0A` +
-        `WhatsApp: ${encodeURIComponent(whatsapp)}%0A` +
-        `Program: ${encodeURIComponent(program)}%0A` +
-        `Class: ${encodeURIComponent(cls)}%0A` +
-        `Preferred call time: ${encodeURIComponent(time || "Not mentioned")}`;
-
-      window.open(`https://wa.me/${businessNumber}?text=${msg}`, "_blank", "noopener,noreferrer");
+      const value = (id) => document.getElementById(id).value.trim();
+      const msg = [
+        "Hi Tutorium, I want free counselling.",
+        `Name: ${value("name")}`,
+        `WhatsApp: ${value("whatsapp")}`,
+        `Program: ${value("program")}`,
+        `Class: ${value("class")}`,
+        `Preferred call time: ${value("time") || "Not mentioned"}`,
+      ].join("\n");
+      window.open(`https://wa.me/918891258222?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
     });
-  }
-</script>
-<script>
-setTimeout(() => {
-  document.body.style.display = 'block';
-  document.body.style.opacity = '1';
-  document.body.style.visibility = 'visible';
-  document.body.style.height = 'auto';
-  document.body.style.overflow = 'auto';
-}, 0);
-</script>
-<script>
-  document.addEventListener("DOMContentLoaded", function () {
-    const popup = document.getElementById("resultsPopup");
-    const closeButton = document.getElementById("resultsPopupClose");
-
-    if (!popup || !closeButton) return;
-
-    const popupAlreadyShown = sessionStorage.getItem(
-      "tutoriumResultsPopupShown"
-    );
-
-    function openPopup() {
-      popup.classList.add("is-visible");
-      document.body.classList.add("popup-open");
-      closeButton.focus();
-    }
-
-    function closePopup() {
-      popup.classList.remove("is-visible");
-      document.body.classList.remove("popup-open");
-
-      sessionStorage.setItem(
-        "tutoriumResultsPopupShown",
-        "true"
-      );
-    }
-
-    /* Show shortly after the page begins loading */
-    if (!popupAlreadyShown) {
-      window.setTimeout(openPopup, 350);
-    }
-
-    closeButton.addEventListener("click", closePopup);
-
-    /* Close when clicking the dark area outside the image */
-    popup.addEventListener("click", function (event) {
-      if (event.target === popup) {
-        closePopup();
-      }
-    });
-
-    /* Close using the Escape key */
-    document.addEventListener("keydown", function (event) {
-      if (
-        event.key === "Escape" &&
-        popup.classList.contains("is-visible")
-      ) {
-        closePopup();
-      }
-    });
-  });
-</script>
+  </script>
 </body>
 </html>
