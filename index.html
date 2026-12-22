@@ -115,7 +115,11 @@
     }
 
     /* Intro and enquiry form */
-    .intro{display:grid; grid-template-columns:1.15fr .85fr; gap:clamp(32px,5vw,72px); align-items:center}
+    .intro-band{padding:0 var(--gutter); overflow:hidden}
+    .intro{display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,.72fr) minmax(0,.98fr); gap:clamp(24px,3vw,44px); align-items:center}
+    .intro h1{font-size:clamp(34px,3.3vw,46px)}
+    .intro-copy,.enquiry{margin-block:clamp(48px,6vw,80px)}
+    .intro-building{align-self:end; width:100%; margin-top:40px}
     .facts{margin-top:36px; border-top:1px solid var(--line)}
     .facts li{padding:13px 0; border-bottom:1px solid var(--line)}
     .facts b{color:var(--maroon)}
@@ -173,12 +177,10 @@
     .quotes .face{width:88px}
 
     /* Programmes */
-    .programmes{margin-top:28px; border-top:3px solid var(--maroon)}
-    .programmes li{
-      display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) 170px; gap:8px 32px; align-items:center;
-      padding:20px 0; border-bottom:1px solid var(--line);
-    }
-    .programmes a{font-weight:700; color:var(--maroon); text-underline-offset:4px; text-decoration-thickness:2px; text-decoration-color:var(--gold); padding:10px 0}
+    .courses{display:flex; flex-wrap:wrap; gap:16px; margin-top:24px}
+    .courses li{flex:0 1 264px; border:2px solid var(--maroon); border-radius:6px; overflow:hidden; background:#fff}
+    .courses b{display:block; padding:7px 16px; background:var(--maroon); color:#fff; font-size:15px}
+    .courses span{display:block; padding:15px 16px; font-size:18px; font-weight:700; line-height:1.3}
     .subhead{margin-top:clamp(52px,6vw,80px); font-size:clamp(24px,2.5vw,30px)}
 
     /* Exam comparison */
@@ -193,7 +195,6 @@
     tbody tr{border-bottom:1px solid #d8c6a8}
     tbody td{background:#fff}
     tbody td + td{border-left:1px solid var(--line)}
-    .after-table{margin-top:28px; display:flex; flex-wrap:wrap; gap:16px 28px; align-items:center; font-size:18px}
 
     /* CLAT */
     .clat-top{display:grid; grid-template-columns:1fr 1fr; gap:clamp(32px,5vw,72px); align-items:end}
@@ -213,10 +214,10 @@
     .how-list li{padding:18px 0; border-top:1px solid var(--line)}
     .mentors{background:var(--gold); color:var(--maroon-deep); padding:clamp(22px,3vw,36px); border-radius:8px; display:flex; flex-direction:column; justify-content:space-between; gap:28px}
     .mentors h2{color:var(--maroon-deep); font-size:clamp(24px,2.6vw,32px)}
-    .mentors ul{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px}
-    .mentors img{width:100%; border-bottom:3px solid var(--maroon)}
-    .mentors b{display:block; margin-top:12px; font-size:18px; line-height:1.2}
-    .mentors span{display:block; margin-top:4px; font-size:15px; line-height:1.4}
+    .mentors img{width:100%}
+    .mentors ul{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:16px}
+    .mentors b{display:block; margin-bottom:4px; font-size:18px; line-height:1.2}
+    .mentors span{display:block; font-size:15px; line-height:1.4}
 
     /* FAQ */
     .faq{display:grid; grid-template-columns:.7fr 1.3fr; gap:clamp(28px,5vw,72px)}
@@ -232,8 +233,11 @@
     details p{padding:0 40px 20px 0; color:var(--ink-soft)}
 
     /* Visit and footer */
-    .visit{display:grid; grid-template-columns:1.2fr .8fr; gap:clamp(32px,5vw,72px); align-items:end}
-    address{font-style:normal; font-size:18px}
+    .visit{display:grid; grid-template-columns:1.2fr .8fr; gap:clamp(32px,5vw,72px); align-items:center}
+    .visit h2{font-size:clamp(32px,4.4vw,56px)}
+    .visit-place{max-width:400px}
+    .visit-place img{width:100%; mask-image:linear-gradient(#000 68%,transparent 97%)}
+    address{position:relative; margin-top:-72px; font-style:normal; font-size:18px}
     address a{display:inline-block; margin-top:6px; font-size:24px; font-weight:700; color:var(--gold); text-decoration:none}
     footer{background:var(--maroon-deep); color:#f3e4d8; padding:28px var(--gutter); font-size:16px}
     .footer-row{max-width:1200px; margin:0 auto; display:flex; flex-wrap:wrap; gap:16px 32px; align-items:center; justify-content:space-between}
@@ -241,6 +245,8 @@
     .mobilebar{display:none}
 
     @media (max-width:1080px){
+      .intro{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr); row-gap:0}
+      .intro .enquiry{grid-column:1/-1; position:relative; margin-top:0}
       .menu-btn{
         display:inline-flex; align-items:center; min-height:44px; padding:0 16px;
         border:2px solid var(--maroon); border-radius:6px; background:#fff; color:var(--maroon);
@@ -258,11 +264,10 @@
     @media (max-width:860px){
       footer{padding-bottom:104px}
       .header-cta{display:none}
-      .intro,.batch-grid,.results,.clat-top,.how,.faq,.visit{grid-template-columns:minmax(0,1fr)}
+      .batch-grid,.results,.clat-top,.how,.faq,.visit{grid-template-columns:minmax(0,1fr)}
       .batch-copy{padding-bottom:0}
       .batch-photo{margin:0 calc(var(--gutter) * -.6)}
       .quotes,.why{columns:1}
-      .programmes li{grid-template-columns:1fr}
 
       /* Comparison: each question becomes a block with the three exams under it */
       thead{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
@@ -274,18 +279,23 @@
       td::before{content:attr(data-exam); font-weight:700; color:var(--maroon)}
 
       .mobilebar{
-        position:fixed; inset:auto 0 0; z-index:40; display:grid; grid-template-columns:1fr auto 1.4fr; gap:8px;
+        position:fixed; inset:auto 0 0; z-index:40; display:grid; grid-template-columns:1fr 2fr; gap:8px;
         padding:10px 12px calc(10px + env(safe-area-inset-bottom)); background:#fff; border-top:1px solid var(--line);
       }
       .mobilebar .btn{padding:0 14px; min-height:48px; font-size:15px}
     }
     @media (max-width:560px){
+      .intro{grid-template-columns:minmax(0,1fr)}
+      .intro-copy{margin-bottom:24px}
+      .intro-building{width:250px; justify-self:center; margin-bottom:-190px}
+      .courses li{flex:1 1 100%}
+      .mentors span{font-size:14px}
       .lead-quote{grid-template-columns:104px 1fr; gap:20px; align-items:start}
       .lead-quote .face{width:104px}
       .lead-quote blockquote p{font-size:23px}
       .quotes > li{grid-template-columns:72px 1fr; gap:16px}
       .quotes .face{width:72px}
-      .mentors b{font-size:16px}
+      .mentors b{font-size:15px}
       .toppers b{font-size:16px}
       .actions .btn{flex:1 1 auto}
     }
@@ -302,7 +312,6 @@
       <nav class="nav" id="nav" aria-label="Primary navigation">
         <a href="#cuet">CUET</a>
         <a href="#clat">CLAT</a>
-        <a href="#results">Results</a>
         <a href="#compare">Compare exams</a>
         <a href="#how">How it works</a>
         <a href="#faq">FAQ</a>
@@ -329,15 +338,11 @@
     </div>
 
     <!-- Intro and enquiry form -->
-    <section class="band">
+    <section class="sand intro-band">
       <div class="wrap intro">
-        <div>
-          <h1>Kerala's No. 1 coaching for CUET and CLAT</h1>
-          <p class="lede">We teach at Statue Junction, Trivandrum. Students practise every day, write a test every week, and go through their mistakes with a mentor.</p>
-          <div class="actions">
-            <a class="btn btn-maroon" href="https://wa.me/918891258222?text=Hi%20Tutorium%2C%20I%20want%20free%20counselling%20for%20CUET%2FCLAT." target="_blank" rel="noopener">Ask us on WhatsApp</a>
-            <a class="btn btn-line" href="tel:+918891258222">Call 88912 58222</a>
-          </div>
+        <div class="intro-copy">
+          <h1>Kerala's No.&nbsp;1 coaching for CUET and CLAT</h1>
+          <p class="lede">Tutorium trains CUET and CLAT students with daily practice, mock analysis, mentoring and accountability — so students improve speed, accuracy and confidence.</p>
           <ul class="facts">
             <li><b>St. Stephen's, SRCC and LSR:</b> where our CUET students got in.</li>
             <li><b>NUALS Kochi and NLU Odisha:</b> where our CLAT students got in.</li>
@@ -345,9 +350,11 @@
           </ul>
         </div>
 
+        <img class="intro-building" src="assets/tutorium-facade.webp" width="534" height="1000" alt="The Tutorium building at Statue Junction, Trivandrum" />
+
         <aside class="enquiry" id="form">
-          <h2>Book free counselling</h2>
-          <p>Tell us a little about the student. We'll take it from there on WhatsApp.</p>
+          <h2>Book Free Counselling</h2>
+          <p>We will guide you step by step.</p>
           <form id="leadForm">
             <div class="fields">
               <div>
@@ -404,7 +411,7 @@
             </div>
             <div class="actions">
               <a class="btn btn-gold" href="https://wa.me/918891258222?text=Hi%20Tutorium%2C%20I%20want%20to%20pre-book%20a%20seat%20in%20the%20CUET%202027%20Offline%20Batch." target="_blank" rel="noopener">Pre-book a seat</a>
-              <a class="btn btn-line" href="tel:+919249177991">Call 92491 77991</a>
+              <a class="btn btn-line" href="tel:+918891258222">Call +91 88912 58222</a>
             </div>
           </div>
           <div class="batch-photo">
@@ -413,10 +420,9 @@
         </div>
       </div>
       <div class="colleges-strip"><p>Aim for SRCC, St. Stephen's College and the Central Universities.</p></div>
-    </section>
 
-    <!-- Results -->
-    <section class="band sand" id="results">
+    <!-- CUET results -->
+    <div class="band sand">
       <div class="wrap">
         <h2>Where our CUET students got in</h2>
         <div class="results">
@@ -438,10 +444,10 @@
           </dl>
         </div>
       </div>
-    </section>
+    </div>
 
-    <!-- CUET students and programmes -->
-    <section class="band">
+    <!-- CUET students and courses -->
+    <div class="band">
       <div class="wrap">
         <figure class="lead-quote">
           <img class="face" src="assets/student-parvanendu.webp" width="390" height="577" loading="lazy" alt="Parvanendu P" />
@@ -489,34 +495,14 @@
           </li>
         </ul>
 
-        <h2 class="subhead" id="programs">CUET programmes for Commerce and Humanities</h2>
-        <ul class="programmes">
-          <li><h3>CUET SURE Live Batch</h3><p>Daily practice, weekly tests, and a mentor who sets study targets and tracks scores.</p><a href="#form">Ask about this batch</a></li>
-          <li><h3>CUET Crash Batch</h3><p>Fast revision, frequent mocks, shortcuts and time management.</p><a href="#form">Ask about this batch</a></li>
-          <li><h3>CUET Test Series</h3><p>All-India level tests with detailed analysis and a plan for weak areas.</p><a href="#form">Ask about the tests</a></li>
+        <h2 class="subhead" id="programs">CUET courses</h2>
+        <ul class="courses">
+          <li><b>CUET UG</b><span>Crash Batch (April)</span></li>
+          <li><b>CUET UG</b><span>Repeaters Batch</span></li>
+          <li><b>CUET UG</b><span>1 Year &amp; 2 Year Batch</span></li>
         </ul>
       </div>
-    </section>
-
-    <!-- Exam comparison -->
-    <section class="band sand" id="compare">
-      <div class="wrap">
-        <h2>CUET, CLAT or IPMAT?</h2>
-        <p class="lede">Three exams after Class 12, leading to three different degrees. Here is what parents and students ask us about most.</p>
-        <table>
-          <thead>
-            <tr><th scope="col"><span hidden>Question</span></th><th scope="col">CUET UG</th><th scope="col">CLAT UG</th><th scope="col">IPMAT</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">Which degree?</th><td data-exam="CUET">B.Com, B.A., B.Sc. and other UG degrees</td><td data-exam="CLAT">BA LL.B. or BBA LL.B. (5 years)</td><td data-exam="IPMAT">Integrated Management Programme (5 years)</td></tr>
-            <tr><th scope="row">Which colleges?</th><td data-exam="CUET">Delhi University, BHU, JNU, Jamia and other participating universities</td><td data-exam="CLAT">NLSIU, NALSAR, WBNUJS, NLU Jodhpur, GNLU and other NLUs</td><td data-exam="IPMAT">IIM Indore, IIM Rohtak, IIM Ranchi, IIM Jammu and other participating institutes</td></tr>
-            <tr><th scope="row">Which careers?</th><td data-exam="CUET">Finance, banking, economics, civil services, research, corporate sector</td><td data-exam="CLAT">Litigation, corporate law, judiciary, legal advisory, public policy</td><td data-exam="IPMAT">Management, consulting, finance, marketing, entrepreneurship</td></tr>
-            <tr><th scope="row">What is the exam like?</th><td data-exam="CUET">On computer. Languages, domain subjects and a General Test, up to 5 subjects.</td><td data-exam="CLAT">Pen and paper. 120 comprehension-based MCQs in 5 sections.</td><td data-exam="IPMAT">On computer. Quantitative ability, verbal ability and logical reasoning; varies by IIM.</td></tr>
-            <tr><th scope="row">Which batches do we run?</th><td data-exam="CUET">Crash (April), Repeaters, 1 year and 2 year</td><td data-exam="CLAT">Repeaters (April), 1 year and 2 year</td><td data-exam="IPMAT">Crash (April), Repeaters, 1 year and 2 year</td></tr>
-          </tbody>
-        </table>
-        <div class="after-table"><span>Still deciding between them?</span><a class="btn btn-maroon" href="#form">Talk it through with us</a></div>
-      </div>
+    </div>
     </section>
 
     <!-- CLAT -->
@@ -524,9 +510,8 @@
       <div class="band maroon">
         <div class="wrap clat-top">
           <div>
-            <h2>CLAT coaching, built for rank</h2>
-            <p class="lede">CLAT tests speed and accuracy under pressure. Our students train for both with toppers as mentors, and with mocks that show where they stand in the country.</p>
-            <div class="actions"><a class="btn btn-gold" href="https://wa.me/918891258222?text=Hi%20Tutorium%2C%20I%20want%20to%20know%20more%20about%20CLAT%20coaching." target="_blank" rel="noopener">Ask about CLAT</a></div>
+            <h2>Why CLAT SURE dominates</h2>
+            <p class="lede">CLAT tests speed and accuracy under pressure. Our students train for both with toppers as mentors, and with mocks that show where they stand.</p>
           </div>
           <ul class="toppers">
             <li><img src="assets/clat-gowripriya.webp" width="153" height="241" loading="lazy" alt="" /><b>Gowripriya S</b><span>NLU Odisha</span></li>
@@ -556,18 +541,37 @@
             </blockquote>
           </figure>
 
-          <h2 class="subhead">CLAT programmes</h2>
-          <ul class="programmes">
-            <li><h3>CLAT SURE Super 20 Batch</h3><p>Topper mentorship, comparative mocks and a study plan built around rank.</p><a href="#form">Ask about this batch</a></li>
-            <li><h3>CLAT Foundation Batch</h3><p>Builds a strong base through steady daily practice.</p><a href="#form">Ask about this batch</a></li>
-            <li><h3>CLAT Test Series</h3><p>All-India mock tests with detailed evaluation of accuracy and speed.</p><a href="#form">Ask about the tests</a></li>
+          <h2 class="subhead">CLAT courses</h2>
+          <ul class="courses">
+            <li><b>CLAT UG</b><span>Repeaters Batch (April)</span></li>
+            <li><b>CLAT UG</b><span>1 Year &amp; 2 Year Batch</span></li>
           </ul>
         </div>
       </div>
     </section>
 
+    <!-- Exam comparison -->
+    <section class="band sand" id="compare">
+      <div class="wrap">
+        <h2>CUET, CLAT or IPMAT?</h2>
+        <p class="lede">Three exams after Class 12, leading to three different degrees. Here is what parents and students ask us about most.</p>
+        <table>
+          <thead>
+            <tr><th scope="col"><span hidden>Question</span></th><th scope="col">CUET UG</th><th scope="col">CLAT UG</th><th scope="col">IPMAT</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Which degree?</th><td data-exam="CUET">B.Com, B.A., B.Sc. and other UG degrees</td><td data-exam="CLAT">BA LL.B. or BBA LL.B. (5 years)</td><td data-exam="IPMAT">Integrated Management Programme (5 years)</td></tr>
+            <tr><th scope="row">Which colleges?</th><td data-exam="CUET">Delhi University, BHU, JNU, Jamia and other participating universities</td><td data-exam="CLAT">NLSIU, NALSAR, WBNUJS, NLU Jodhpur, GNLU and other NLUs</td><td data-exam="IPMAT">IIM Indore, IIM Rohtak, IIM Ranchi, IIM Jammu and other participating institutes</td></tr>
+            <tr><th scope="row">Which careers?</th><td data-exam="CUET">Finance, banking, economics, civil services, research, corporate sector</td><td data-exam="CLAT">Litigation, corporate law, judiciary, legal advisory, public policy</td><td data-exam="IPMAT">Management, consulting, finance, marketing, entrepreneurship</td></tr>
+            <tr><th scope="row">What is the exam like?</th><td data-exam="CUET">On computer. Languages, domain subjects and a General Test, up to 5 subjects.</td><td data-exam="CLAT">Pen and paper. 120 comprehension-based MCQs in 5 sections.</td><td data-exam="IPMAT">On computer. Quantitative ability, verbal ability and logical reasoning; varies by IIM.</td></tr>
+            <tr><th scope="row">Which batches do we run?</th><td data-exam="CUET">Crash (April), Repeaters, 1 year and 2 year</td><td data-exam="CLAT">Repeaters (April), 1 year and 2 year</td><td data-exam="IPMAT">Crash (April), Repeaters, 1 year and 2 year</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <!-- How it works -->
-    <section class="band sand" id="how">
+    <section class="band" id="how">
       <div class="wrap how">
         <div>
           <h2>How we teach</h2>
@@ -578,22 +582,24 @@
           </ul>
         </div>
         <div class="mentors">
-          <h2>The people students learn from</h2>
-          <ul>
-            <li><img src="assets/mentor-akshay-thomas.webp" width="306" height="254" loading="lazy" alt="" /><b>Akshay Thomas</b><span>Director. St. Stephen's College, Delhi University</span></li>
-            <li><img src="assets/mentor-teena-thomas.webp" width="306" height="254" loading="lazy" alt="" /><b>Teena Thomas</b><span>Director. St. Stephen's College, Delhi University</span></li>
-            <li><img src="assets/mentor-aju-vs.webp" width="306" height="254" loading="lazy" alt="" /><b>Aju VS</b><span>Academic Director. Pondicherry Central University</span></li>
-          </ul>
+          <h2>Mentored by</h2>
+          <div>
+            <img src="assets/mentors.webp" width="1254" height="578" loading="lazy" alt="Aju VS, Teena Thomas and Akshay Thomas" />
+            <ul>
+              <li><b>Aju VS</b><span>Academic Director</span><span>Pondicherry Central University</span></li>
+              <li><b>Teena Thomas</b><span>Director</span><span>St. Stephen's College, Delhi University</span></li>
+              <li><b>Akshay Thomas</b><span>Director</span><span>St. Stephen's College, Delhi University</span></li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- FAQ -->
-    <section class="band" id="faq">
+    <section class="band sand" id="faq">
       <div class="wrap faq">
         <div>
           <h2>Common questions</h2>
-          <p class="lede">Something else on your mind? <a href="#form">Send us a message</a> and we'll answer it.</p>
         </div>
         <div>
           <details open><summary>Can students balance boards with CUET or CLAT?</summary><p>Yes. We set study targets so that boards and entrance preparation move together.</p></details>
@@ -601,7 +607,6 @@
           <details><summary>Are classes online or offline?</summary><p>Both. Offline batches run at our Trivandrum centre, and we also teach live online classes for students elsewhere in Kerala.</p></details>
           <details><summary>Are classes recorded?</summary><p>Classes are live, so students stay regular. Recordings are available afterwards for revision.</p></details>
           <details><summary>How does mentorship work?</summary><p>Mentors review each student's performance, set study targets and guide what to fix next.</p></details>
-          <details><summary>Can I join only the test series?</summary><p>Yes. You can join the test series on its own.</p></details>
         </div>
       </div>
     </section>
@@ -612,16 +617,15 @@
         <div>
           <h2>Come and meet us, or just call.</h2>
           <p class="lede">Bring your questions about colleges, subjects and batches. Counselling is free.</p>
-          <div class="actions">
-            <a class="btn btn-gold" href="#form">Book free counselling</a>
-            <a class="btn btn-line" href="https://wa.me/918891258222?text=Hi%20Tutorium%2C%20I%20want%20free%20counselling%20for%20CUET%2FCLAT." target="_blank" rel="noopener">WhatsApp</a>
-          </div>
         </div>
+        <div class="visit-place">
+        <img src="assets/tutorium-building.jpg" width="635" height="1200" loading="lazy" alt="Tutorium on the upper floors of CPS Capital, Statue Junction" />
         <address>
           4th Floor, CPS Capital, opp. MG Road,<br />opp. Secretariat, Statue Junction, Trivandrum<br />
-          <a href="tel:+918891258222">88912 58222</a><br />
-          <a href="tel:+918891241555">88912 41555</a>
+          <a href="tel:+918891258222">+91 88912 58222</a><br />
+          <a href="tel:+918891241555">+91 88912 41555</a>
         </address>
+        </div>
       </div>
     </section>
   </main>
@@ -635,9 +639,8 @@
 
   <!-- Mobile quick actions -->
   <div class="mobilebar" aria-label="Quick actions">
-    <a class="btn btn-line" href="https://wa.me/918891258222?text=Hi%20Tutorium%2C%20I%20want%20free%20counselling%20for%20CUET%2FCLAT." target="_blank" rel="noopener">WhatsApp</a>
     <a class="btn btn-line" href="tel:+918891258222">Call</a>
-    <a class="btn btn-maroon" href="#form">Free counselling</a>
+    <a class="btn btn-maroon" href="#form">Book Free Counselling</a>
   </div>
 
   <script>
